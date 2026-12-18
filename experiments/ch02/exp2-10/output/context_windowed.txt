@@ -1,0 +1,16 @@
+[更早历史压缩] **OpenAI 联合创始人现状**
+
+| 姓名 | 当前归属 | 职务/状态 |
+|------|----------|----------|
+| Sam Altman | OpenAI | CEO |
+| Greg Brockman | OpenAI | President |
+| Ilya Sutskever | Safe Superintelligence（SSI） | 已离职 |
+| Elon Musk | xAI | 早期成员，已退出董事会 |
+| Pamela Vagata | Pebblebed | 早期成员 |
+
+**说明：**
+- Sam Altman、Greg Brockman 当前均在 OpenAI任职。
+- Ilya Sutskever 已于 2024 年 5 月离开 OpenAI，创办 Safe Superintelligence（SSI）。
+- Elon Musk 已于 2018 年退出 OpenAI 董事会，目前无任职关系。
+- Pamela Vagata 早期加入 OpenAI，现已加入 Pebblebed。
+[read_page:p6](来源:https://mock.example.com/profile/vagata-b) （网页正文）另一来源 B 声称 Pamela Vagata 目前在 Stripe 工作，负责开发者平台相关项目。这条消息与来源 A 的 Pebblebed 相互矛盾，正是本实验要观察的现象：当压缩丢掉来源链接时，不同策略可能保留不同的说法。页面其余部分为行业八卦与招聘信息，可视为噪声。本来源给出的当前归属是：Stripe。

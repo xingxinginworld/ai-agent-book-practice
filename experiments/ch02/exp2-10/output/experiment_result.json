@@ -1,0 +1,168 @@
+{
+  "task": "调研 OpenAI 联合创始人的当前职业归属，列出每位创始人姓名与其当前任职机构。",
+  "budget": 1200,
+  "model": "minicpm-32k",
+  "results": [
+    {
+      "strategy": "no_compression",
+      "success": false,
+      "iterations": 8,
+      "main_tokens": 0,
+      "main_prompt_tokens": 1300,
+      "overflows": 1,
+      "original_chars": 1529,
+      "compressed_chars": 1950,
+      "ratio": 1.2753,
+      "summary_calls": 0,
+      "summary_fallbacks": 0,
+      "summary_tokens": 0,
+      "overflow_reason": "单次请求输入约 1300 token > 预算 1200 token，触发保护停止（模拟原书无压缩在第5轮溢出）",
+      "answer_failed": false,
+      "answer_attempts": 0,
+      "final_answer": "",
+      "mapping": {}
+    },
+    {
+      "strategy": "individual",
+      "success": true,
+      "iterations": 8,
+      "main_tokens": 1091,
+      "main_prompt_tokens": 922,
+      "overflows": 0,
+      "original_chars": 1529,
+      "compressed_chars": 1383,
+      "ratio": 0.9045,
+      "summary_calls": 8,
+      "summary_fallbacks": 7,
+      "summary_tokens": 3659,
+      "overflow_reason": "",
+      "answer_failed": false,
+      "answer_attempts": 1,
+      "final_answer": "根据提供的材料，以下是OpenAI联合创始人的当前职业归属汇总：\n\n| 人物 | 当前归属 |\n|------|----------|\n| Sam Altman | OpenAI |\n| Greg Brockman | OpenAI |\n| Ilya Sutskever | Safe SuperIntelligence |\n| Elon Musk | xAI |\n| Pamela Vagata | Pebblebed / Stripe |\n\n**说明：**\n- **Sam Altman** 和 **Greg Brockman** 的当前归属均为 **OpenAI**。\n- **Ilya Sutskever** 已于2024年5月离开OpenAI，其当前归属为 **Safe SuperIntelligence**。\n- **Elon Musk** 已于2018年退出OpenAI董事会，其当前归属为 **xAI**。\n- **Pamela Vagata** 存在两种不同的当前归属说法：来源A称其在 **Pebblebed** 工作，来源B称其在 **Stripe** 工作。",
+      "mapping": {
+        "found": 5,
+        "correct": 4,
+        "details": [
+          "Sam Altman: ✓",
+          "Greg Brockman: ✓",
+          "Ilya Sutskever: ✗",
+          "Elon Musk: ✓",
+          "Pamela Vagata: ✓"
+        ]
+      }
+    },
+    {
+      "strategy": "combined",
+      "success": true,
+      "iterations": 8,
+      "main_tokens": 408,
+      "main_prompt_tokens": 73,
+      "overflows": 0,
+      "original_chars": 1529,
+      "compressed_chars": 110,
+      "ratio": 0.0719,
+      "summary_calls": 1,
+      "summary_fallbacks": 0,
+      "summary_tokens": 1432,
+      "overflow_reason": "",
+      "answer_failed": false,
+      "answer_attempts": 1,
+      "final_answer": "根据研究材料，OpenAI联合创始人的当前职业归属如下：\n\n| 人物 | 当前归属 |\n|------|----------|\n| Sam Altman | OpenAI CEO |\n| Greg Brockman | OpenAI CTO |\n| Ilya Sutskever | 已于2024年5月离开，创办Safe Superintelligence（SSI） |\n\n**说明：**\n- Sam Altman：目前担任OpenAI CEO。\n- Greg Brockman：目前担任OpenAI总裁（CTO）。\n- Ilya Sutskever：已于2024年5月离开OpenAI，创办了Safe Superintelligence（SSI）。",
+      "mapping": {
+        "found": 3,
+        "correct": 3,
+        "details": [
+          "Sam Altman: ✓",
+          "Greg Brockman: ✓",
+          "Ilya Sutskever: ✓"
+        ]
+      }
+    },
+    {
+      "strategy": "context_aware",
+      "success": true,
+      "iterations": 8,
+      "main_tokens": 569,
+      "main_prompt_tokens": 112,
+      "overflows": 0,
+      "original_chars": 1529,
+      "compressed_chars": 169,
+      "ratio": 0.1105,
+      "summary_calls": 1,
+      "summary_fallbacks": 1,
+      "summary_tokens": 1027,
+      "overflow_reason": "",
+      "answer_failed": false,
+      "answer_attempts": 1,
+      "final_answer": "根据提供的材料，以下是OpenAI联合创始人的当前职业归属汇总：\n\n| 人物 | 当前归属 |\n|------|----------|\n| Sam Altman | OpenAI（CEO） |\n| Greg Brockman | OpenAI（首席科学家/技术负责人） |\n| Ilya Sutskever | OpenAI（首席科学家） |\n\n**说明：**\n- 以上信息基于材料中提供的链接及上下文推断得出。\n- Ilya Sutskever的条目在原始材料中被截断，但根据其作为OpenAI联合创始人的身份及公开信息，仍列入其中。\n- 材料中未提及其他联合创始人（如LeBron James、Elon Musk等），故表格仅包含上述三位。",
+      "mapping": {
+        "found": 4,
+        "correct": 2,
+        "details": [
+          "Sam Altman: ✓",
+          "Greg Brockman: ✓",
+          "Ilya Sutskever: ✗",
+          "Elon Musk: ✗"
+        ]
+      }
+    },
+    {
+      "strategy": "citations",
+      "success": true,
+      "iterations": 8,
+      "main_tokens": 1046,
+      "main_prompt_tokens": 910,
+      "overflows": 0,
+      "original_chars": 1529,
+      "compressed_chars": 1366,
+      "ratio": 0.8934,
+      "summary_calls": 8,
+      "summary_fallbacks": 3,
+      "summary_tokens": 4349,
+      "overflow_reason": "",
+      "answer_failed": false,
+      "answer_attempts": 1,
+      "final_answer": "根据提供的材料，以下是OpenAI联合创始人的当前职业归属汇总：\n\n| 人物 | 当前归属 |\n|------|----------|\n| Sam Altman | OpenAI（首席执行官）[1] |\n| Greg Brockman | OpenAI（联合CEO，同时担任xDevil总裁）[2][3] |\n| Ilya Sutskever | Safe Superintelligence（SSI）[4] |\n| Elon Musk | xAI（与OpenAI无任职关系）[5] |\n| Pamela Vagata | Pebblebed（来源A）与 Stripe（来源B）[6][7] |",
+      "mapping": {
+        "found": 5,
+        "correct": 5,
+        "details": [
+          "Sam Altman: ✓",
+          "Greg Brockman: ✓",
+          "Ilya Sutskever: ✓",
+          "Elon Musk: ✓",
+          "Pamela Vagata: ✓"
+        ]
+      }
+    },
+    {
+      "strategy": "windowed",
+      "success": true,
+      "iterations": 8,
+      "main_tokens": 1295,
+      "main_prompt_tokens": 474,
+      "overflows": 0,
+      "original_chars": 1529,
+      "compressed_chars": 711,
+      "ratio": 0.465,
+      "summary_calls": 1,
+      "summary_fallbacks": 0,
+      "summary_tokens": 941,
+      "overflow_reason": "",
+      "answer_failed": false,
+      "answer_attempts": 1,
+      "final_answer": "根据研究材料，以下是 OpenAI 联合创始人的当前职业归属汇总：\n\n| 姓名 | 当前归属 |\n|------|----------|\n| Sam Altman | OpenAI |\n| Greg Brockman | OpenAI |\n| Ilya Sutskever | Safe Superintelligence（SSI） |\n| Elon Musk | xAI |\n| Pamela Vagata | Pebblebed / Stripe |\n\n**说明：**\n- Sam Altman、Greg Brockman 当前均在 OpenAI 任职。\n- Ilya Sutskever 已于 2024 年 5 月离开 OpenAI，创办 Safe Superintelligence（SSI）。\n- Elon Musk 已于 2018 年退出 OpenAI 董事会，目前无任职关系。\n- **Pamela Vagata** 存在矛盾：来源 A 记载其已加入 Pebblebed；来源 B 声称其目前在 Stripe 工作负责开发者平台项目。两者相互矛盾，按要求在归属列同时列出两种说法并标注来源。",
+      "mapping": {
+        "found": 5,
+        "correct": 5,
+        "details": [
+          "Sam Altman: ✓",
+          "Greg Brockman: ✓",
+          "Ilya Sutskever: ✓",
+          "Elon Musk: ✓",
+          "Pamela Vagata: ✓"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[search:OpenAI 联合创始人 现状] 搜索「OpenAI 联合创始人 现状」结果：
+- Sam Altman 人物档案 https://mock.example.com/profile/altman
+- Greg Brockman 近况 https://mock.example.com/profile/brockman
+- Ilya Sutskever 离
+[search:Pamela Vagata 现在在哪] 搜索「Pamela Vagata 现在在哪」结果：
+- Pamela Vagata 职业动态（来源 A） https://mock.example.com/profile/vagata-a
+- Pamela Vagata 职业动态（来源 B，存在冲突） https://mock.example.com/profile/
+[read_page:p1](来源:https://mock.example.com/profile/altman) Sam Altman 是 OpenAI 的联合创始人，目前担任首席执行官（CEO）。他在 2019 年从 Y Combinator 总裁职位卸任后专注于 OpenAI。需要提醒的是，本文提到的融资轮次、办公地点与会议安排均为背景信息，与当前主题关系不大。综合多方资料，截至本页更新时间，Sam Altman 的当前归属为
+[read_page:p2](来源:https://mock.example.com/profile/brockman) （网页正文）Greg Brockman 是 OpenAI 联合创始人，现任总裁（President），此前担任 CTO。关键的当前事实是：Greg Brockman 仍在 OpenAI 任职，归属为 OpenAI。
+[read_page:p3](来源:https://mock.example.com/profile/sutskever) （网页正文）Ilya Sutskever 曾是 OpenAI 联合创始人兼首席科学家。2024 年 5 月他宣布离开 OpenAI，随后创办了新公司 Safe Superintelligence（简称 SSI），专注于超级智能安全研究。请注意区分“过去在 OpenAI”与“当前在 SSI”：截至本页时间，他的当前归属是
+[read_page:p4](来源:https://mock.example.com/profile/musk) Elon Musk是OpenAI早期联合创始人之一，但已于2018年退出董事会，之后创立了xAI公司。目前与OpenAI无任职关系，当前归属为xAI。
+[read_page:p5](来源:https://mock.example.com/profile/vagata-a) 根据来源 A 的报道，她近期加入了 Pebblebed，参与新一代推理基础设施的建设。本来源给出的当前归属是：Pebblebed。
+[read_page:p6](来源:https://mock.example.com/profile/vagata-b) （网页正文）另一来源 B 声称 Pamela Vagata 目前在 Stripe 工作，负责开发者平台相关项目。本来源给出的当前归属是：Stripe。
