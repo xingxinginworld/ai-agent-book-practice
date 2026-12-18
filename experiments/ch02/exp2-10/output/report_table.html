@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{{box-sizing:border-box;margin:0;padding:0}}body{{background:#0d1117;color:#e6edf3;font-family:"Microsoft YaHei",sans-serif;padding:40px 48px;max-width:1400px;margin:auto}}
+.hero{{border-left:5px solid #2f81f7;padding:8px 0 8px 18px}}h1{{font-size:28px}}.sub{{color:#8b949e;font-size:15px;margin-top:8px}}
+h2{{font-size:20px;margin:28px 0 14px;color:#79c0ff;border-bottom:1px solid #30363d;padding-bottom:8px}}
+table{{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}}th{{background:#1f6feb;color:#fff;padding:11px 8px;text-align:center}}td{{border-bottom:1px solid #30363d;padding:10px 8px;text-align:center}}td.sname{{text-align:left}}
+.sname{{font-weight:600}}.map{{color:#3fb950}}.bad{{padding:3px 10px;border-radius:10px;font-size:13px;font-weight:700}}
+.bad.green{{background:#1a3a28;color:#3fb950}}.bad.red{{background:#3d1d1d;color:#f85149}}.bad.amber{{background:#3d2f12;color:#d29922}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}.page-card,.ans-card{{background:#161b22;border:1px solid #30363d;border-radius:8px;overflow:hidden}}
+.page-h,.ans-h{{background:#21262d;padding:9px 13px;font-size:14px;font-weight:600;display:flex;justify-content:space-between}}.page-h span,.ans-h span{{color:#8b949e;font-weight:400;font-size:12px}}
+.page-b{{padding:11px 13px;font-size:13px;line-height:1.7;color:#c9d1d9}}pre{{padding:11px 13px;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#c9d1d9;font-family:Consolas,monospace}}
+.ans-card.green{{border-left:4px solid #3fb950}}.ans-card.red{{border-left:4px solid #f85149}}.ans-card.amber{{border-left:4px solid #d29922}}
+ul{{list-style:none}}li{{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px 12px;margin-bottom:6px;font-size:13px;line-height:1.6}}li small{{color:#6e7681}}.tag{{background:#1f3a5f;color:#79c0ff;padding:1px 7px;border-radius:5px;font-size:11px;margin-right:6px}}
+.foot{{color:#8b949e;font-size:13px;margin-top:26px;border-top:1px solid #30363d;padding-top:14px;line-height:1.6}}
+</style></head><body><div class='hero'><h1>③ 六种压缩策略对比 + ④ 最终回答</h1><div class='sub'>模型 spark96k:v2（96K）· 预算 1600 tok · 真实联网材料 11 步</div></div><h2>六种压缩策略核心指标</h2><table><thead><tr><th>策略</th><th>状态</th><th>主模型tok</th><th>字符压缩率</th><th>压缩字符</th><th>摘要tok</th><th>人物-职务</th></tr></thead><tbody><tr><td class='sname'>① 无压缩（基线）</td><td><span class="bad red">溢出失败</span></td><td>0</td><td><b>139.4%</b></td><td>3998</td><td>0</td><td>—</td></tr><tr><td class='sname'>② 逐页摘要</td><td><span class="bad amber">兜底</span></td><td>6756</td><td><b>65.3%</b></td><td>1872</td><td>1431</td><td><b class='map'>2/7</b></td></tr><tr><td class='sname'>③ 合并摘要</td><td><span class="bad green">模型正常</span></td><td>2841</td><td><b>5.1%</b></td><td>147</td><td>1439</td><td><b class='map'>1/7</b></td></tr><tr><td class='sname'>④ 上下文感知摘要</td><td><span class="bad green">模型正常</span></td><td>3269</td><td><b>5.2%</b></td><td>149</td><td>1439</td><td><b class='map'>1/7</b></td></tr><tr><td class='sname'>⑤ 带引用的上下文感知</td><td><span class="bad amber">兜底</span></td><td>7536</td><td><b>82.1%</b></td><td>2354</td><td>1431</td><td><b class='map'>2/7</b></td></tr><tr><td class='sname'>⑥ 窗口化上下文</td><td><span class="bad amber">兜底</span></td><td>5058</td><td><b>26.7%</b></td><td>765</td><td>1197</td><td><b class='map'>4/7</b></td></tr></tbody></table><h2>各策略最终回答（人物 → 职务）</h2><div class='grid'><div class='ans-card red'><div class='ans-h'>① 无压缩（基线）<span>溢出</span></div><pre>（溢出，未生成回答）</pre></div><div class='ans-card amber'><div class='ans-h'>② 逐页摘要<span>映射 2/7</span></div><pre>（规则兜底生成）
+| 人物 | 职务 |
+|------|------|
+| 梁文锋 | CFO / 法定代表人 |
+| 严文韬 | CFO / 法定代表人 |
+| 裴湉 | 法定代表人 / 监事 |
+| 崔添翼 | 法定代表人 / 监事 |
+| 代达劢 | 法定代表人 / 监事 |
+| 吴俣 | 法定代表人 / 监事 |
+| 陈小康 | 法定代表人 / 监事 |</pre></div><div class='ans-card green'><div class='ans-h'>③ 合并摘要<span>映射 1/7</span></div><pre>| 人物 | 职务 |
+| --- | --- |
+| 崔添翼 | 产品部负责人 |</pre></div><div class='ans-card green'><div class='ans-h'>④ 上下文感知摘要<span>映射 1/7</span></div><pre>| 人物 | 职务 |
+| --- | --- |
+| 崔添翼 | 产品部负责人 |</pre></div><div class='ans-card amber'><div class='ans-h'>⑤ 带引用的上下文感知<span>映射 2/7</span></div><pre>（规则兜底生成）
+| 人物 | 职务 |
+|------|------|
+| 梁文锋 | CFO / 法定代表人 |
+| 严文韬 | CFO / 法定代表人 |
+| 裴湉 | 法定代表人 / 监事 |
+| 崔添翼 | 法定代表人 / 监事 |
+| 代达劢 | 法定代表人 / 监事 |
+| 吴俣 | 法定代表人 / 监事 |
+| 陈小康 | 法定代表人 / 监事 |</pre></div><div class='ans-card amber'><div class='ans-h'>⑥ 窗口化上下文<span>映射 4/7</span></div><pre>（规则兜底生成）
+| 人物 | 职务 |
+|------|------|
+| 梁文锋 | （未明确） |
+| 严文韬 | （材料未提及） |
+| 裴湉 | （材料未提及） |
+| 崔添翼 | 产品部负责人 / Harness |
+| 代达劢 | （材料未提及） |
+| 吴俣 | （材料未提及） |
+| 陈小康 | （材料未提及） |</pre></div></div><div class='foot'>教学点：压缩的是输入，检验的是任务信息。字符压到 5% 的合并/上下文感知只剩 1/7 人；窗口化 26.7% 保住 4/7，是最佳折中；带引用字符最高却仍受噪声干扰。</div></body></html>

@@ -1,16 +1,2 @@
-[更早历史压缩] **OpenAI 联合创始人现状**
-
-| 姓名 | 当前归属 | 职务/状态 |
-|------|----------|----------|
-| Sam Altman | OpenAI | CEO |
-| Greg Brockman | OpenAI | President |
-| Ilya Sutskever | Safe Superintelligence（SSI） | 已离职 |
-| Elon Musk | xAI | 早期成员，已退出董事会 |
-| Pamela Vagata | Pebblebed | 早期成员 |
-
-**说明：**
-- Sam Altman、Greg Brockman 当前均在 OpenAI任职。
-- Ilya Sutskever 已于 2024 年 5 月离开 OpenAI，创办 Safe Superintelligence（SSI）。
-- Elon Musk 已于 2018 年退出 OpenAI 董事会，目前无任职关系。
-- Pamela Vagata 早期加入 OpenAI，现已加入 Pebblebed。
-[read_page:p6](来源:https://mock.example.com/profile/vagata-b) （网页正文）另一来源 B 声称 Pamela Vagata 目前在 Stripe 工作，负责开发者平台相关项目。这条消息与来源 A 的 Pebblebed 相互矛盾，正是本实验要观察的现象：当压缩丢掉来源链接时，不同策略可能保留不同的说法。页面其余部分为行业八卦与招聘信息，可视为噪声。本来源给出的当前归属是：Stripe。
+[更早历史压缩] 10月16日，澎湃新闻记者从知情人士处获悉，DeepSeek最近将Harness团队以及Web、App、Platform 团队整合成“产品部”，负责公司的所有的产品、设计和研发工作，崔添翼任产品部负责人。公开资料显示，DeepSeek的Agent Harness团队组建于今年3月
+[read_page:https://www.sfccn.com/2026/10-4/zMMDE0MDRfMjI1OTUzMA.html](来源:https://www.sfccn.com/2026/10-4/zMMDE0MDRfMjI1OTUzMA.html) 梁文锋带飞同学 - 证券 - 南方财经网 南方财经网 21财经客户端 | 理财通 | 城市通 | 南财金融终端 | 集团简介 | 集团动态 | 联系我们 展开 收起 首页 要闻 广东 中国 国际 学习经济 智库 理财通 城市通 基金通 数据 直播 视频 音频 投资通 投教 论坛活动 宏观 金融 证券 商业 一带一路 大湾区 观点 创投 汽车 科技 文旅 地产 新健康 首页 > 证券 > 正文 梁文锋带飞同学 2026-10-04 16:10:22 投资界 来源：投资界 一群浙大同学财富自由。” 梁文锋就是西蒙斯的信徒。翻开DeepSeek股东列表，一家叫做宁波程信柔兆的公司间接持股约30%，就此穿透，李欢、郑达韡、陈哲三位自然人则合计持有DeepSeek约9.5%的股权——这三人，正是当初跟着梁文锋创立幻方量化的元老级高管，亦是来自浙大的同学。幻方科技另一联合创始人李欢，和郑达韡共同负责人工智能这个大方向，李欢为浙江大学竺可桢学院信电系硕士，先后就职于微软工程院与谷歌；作为DeepSeek创始人及最大单一持股方，外界对梁文锋的财富估量自然再上一个等级。

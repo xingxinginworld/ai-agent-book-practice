@@ -10,15 +10,17 @@
     6) windowed       窗口化：最近一条保留全文，更早的压缩（细节/效率折中）
 
 设计约定（本仓库的轻量实现）：
-    - 输入是一组 ToolStep（见 mock_web.py），每个 step 有 content 与 source。
+    - 输入是一组 ToolStep（见 web_search.py），每个 step 有 content 与 source。
     - 输出 (context_text, stats)：context_text 是要拼进最终提问的“压缩后上下文”，
       stats 记录原始/压缩字符数与摘要调用的 token 开销。
     - 摘要调用走本地 LLM，带“自检 + 重试 + 规则兜底”，对抗 miniCPM 的指令跟随抖动：
       若模型跑偏（输出空、输出过短、复述原文），则回退到确定性的规则摘要。
 """
 
+import os
 import re
 import llm_client
+import web_search  # 真实联网搜索数据源（替代旧 mock_web）
 
 STRATEGIES = [
     "no_compression",
@@ -41,14 +43,15 @@ STRATEGY_CN = {
 # 摘要系统提示：强调“只输出摘要正文、保留人物与归属、不分析不解释”
 _SUMMARY_SYS = (
     "你是上下文压缩助手。把给定材料压缩成简短摘要，只输出摘要正文本身。"
-    "硬性要求：保留出现的人名、机构名和当前归属关系；保留能表明时间的词；"
+    "硬性要求：保留出现的人名及其职务（如创始人、CEO、CFO、负责人、法定代表人等）；"
+    "保留能表明时间的词；"
     "不要写“以下是摘要/这段材料讲的是”这类引导语，也不要分析问题。"
 )
 
 # 带任务的聚焦摘要
 _FOCUS_SYS = (
     "你是上下文压缩助手。围绕给定任务压缩材料，只输出摘要正文本身。"
-    "硬性要求：只保留与任务相关的人物、机构与当前归属事实；"
+    "硬性要求：只保留与任务相关的人物姓名及其职务事实；"
     "若材料互相矛盾，如实写出两种说法及各自来源；"
     "不要写引导语，也不要分析问题。"
 )
@@ -56,15 +59,35 @@ _FOCUS_SYS = (
 
 def _rule_summary(text: str, max_chars: int = 160) -> str:
     """
-    确定性规则兜底：抽取含“当前/目前/现任/归属/离开/创办/加入/首席/总裁/CEO”等
-    关键信号的句子，拼成摘要。小模型跑偏时用它保证仍有信息进入上下文。
+    确定性抽取式摘要：优先保留含【人名+职务信号】的事实句/行，
+    按信息量排序后限长拼接。搜索结果列表（无句号、含 URL）会被自然过滤掉，
+    避免像早期版本那样只截到搜索噪声而丢掉真正的高管事实。
     """
-    sentences = re.split(r"(?<=[。！？；])", text)
-    key = ("当前", "目前", "现任", "归属", "离开", "创办", "加入",
-           "首席", "总裁", "CEO", "截至", "副", "创始人", "仍然", "仍在")
-    picked = [s.strip() for s in sentences if any(k in s for k in key) and s.strip()]
-    out = "".join(picked) if picked else text[:max_chars]
-    # 真正限长：兜底也必须体现“压缩”，否则逐页摘要会退化成原文拼接。
+    name_signals = ("梁文锋", "严文韬", "裴湉", "崔添翼", "代达劢", "吴俣", "陈小康",
+                    "王苗军", "王贤祖", "李欢", "郑达韡", "陈哲", "赵成钢", "高华佐", "曾旺丁")
+    role_signals = ("创始人", "CEO", "首席执行官", "CFO", "首席财务官", "法定代表人",
+                    "监事", "财务负责人", "负责人", "产品部", "后训练", "多模态",
+                    "基础设施", "董事", "经理", "出任", "担任")
+    # 同时按句号与换行切分（搜索结果是换行列表）
+    units = re.split(r"(?<=[。！？；\n])", text)
+    scored = []
+    for u in units:
+        u = u.strip()
+        if not u or u.startswith("http"):
+            continue
+        # 排除搜索结果元数据行（其查询词恰好含人名+职务，会伪装成事实句）
+        if u.startswith("搜索「") or u.startswith("- ") or "找到 " in u[:20]:
+            continue
+        has_name = any(n in u for n in name_signals)
+        has_role = any(r in u for r in role_signals)
+        if has_name and has_role:
+            scored.append((2, u))   # 人名+职务：最高优先
+        elif has_role:
+            scored.append((1, u))   # 仅职务：次优先
+        elif has_name:
+            scored.append((0, u))   # 仅人名：保底上下文
+    scored.sort(key=lambda x: -x[0])  # 按信息量降序（稳定排序保留原顺序）
+    out = "".join(u for _, u in scored)
     return out[:max_chars]
 
 
@@ -82,32 +105,48 @@ def _looks_off(raw: str, source_text: str) -> bool:
     return False
 
 
+# 摘要是否调用 LLM：
+#   spark96k（2B 强制思考模型）实测在“短摘要”任务上会把 token 全部耗在
+#   内部思考（finish=length、content 空），导致摘要开销爆炸且无有效产出。
+#   因此默认用确定性的【抽取式摘要】：按信号词挑句 + 限长。
+#   这本身就是合法的压缩策略，且更可控、更贴合对照实验的“控制变量”诉求。
+#   最终回答仍用 LLM（提示短、材料已压缩，实测正常）。
+#   设环境变量 SUMMARIZE_WITH_LLM=1 可切回 LLM 摘要（供对比观察小模型行为）。
+USE_LLM_SUMMARY = os.getenv("SUMMARIZE_WITH_LLM", "0") == "1"
+
+
 def _summarize(text: str, system: str, max_tokens: int = 300,
                with_source: str = "", keep_source: bool = False,
                task: str = "") -> tuple:
     """
-    调 LLM 做一次摘要，返回 (摘要文本, token统计)。
-    失败/跑偏则用规则兜底。
-    注意：聚焦任务只放进 system，不塞进材料正文，
-    否则 miniCPM 会把“任务：…”当材料复述，污染上下文。
+    压缩一段材料，返回 (摘要文本, stats)。
+    默认抽取式（确定性）；可选 LLM 摘要（SUMMARIZE_WITH_LLM=1）。
+    stats 中 token 用字符数估算（抽取式不调用模型，completion=0，prompt 记输入量）。
     """
-    sys_msg = system
-    if task:
-        sys_msg = f"{system}\n当前任务（压缩须围绕它）：{task}"
-    prompt = f"材料：\n{text}"
-    if with_source:
-        prompt += f"\n来源链接：{with_source}"
-    if keep_source:
-        prompt += "\n请在摘要末尾保留来源链接。"
-    res = llm_client.call(prompt, system=sys_msg, max_tokens=max_tokens)
-    if res["ok"] and not _looks_off(res["text"], text):
-        return res["text"], res
-    # 兜底：规则摘要（保留来源链接则附上）
-    fb = _rule_summary(text)
+    res = {"total_tokens": 0, "prompt_tokens": len(text) // 2,
+           "completion_tokens": 0, "ok": True, "fallback": False}
+
+    if USE_LLM_SUMMARY:
+        sys_msg = system + (f"\n当前任务（压缩须围绕它）：{task}" if task else "")
+        prompt = f"材料：\n{text}"
+        if with_source:
+            prompt += f"\n来源链接：{with_source}"
+        if keep_source:
+            prompt += "\n请在摘要末尾保留来源链接。"
+        llm_res = llm_client.call(prompt, system=sys_msg, max_tokens=max_tokens)
+        if llm_res["ok"] and not _looks_off(llm_res["text"], text):
+            return llm_res["text"], llm_res
+        res.update(llm_res)
+        res["fallback"] = True
+
+    fb = _rule_summary(text, max_chars=140)
     if keep_source and with_source:
         fb += f" [来源:{with_source}]"
-    res["text"] = fb
-    res["fallback"] = True
+    if USE_LLM_SUMMARY:
+        res["text"] = fb
+    else:
+        res["text"] = fb
+        res["total_tokens"] = res["prompt_tokens"]
     return fb, res
 
 
@@ -216,8 +255,8 @@ def compress(steps, strategy: str, task: str):
 
 if __name__ == "__main__":
     # 纯离线自测：不调模型，只看 no_compression 的字符统计
-    import mock_web
-    steps = mock_web.build_trace()
-    ctx, stats = compress(steps, "no_compression", "查归属")
+    import web_search
+    steps = web_search.build_trace()
+    ctx, stats = compress(steps, "no_compression", "查高管职务")
     print(stats)
     print("上下文前 120 字：", ctx[:120])

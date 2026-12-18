@@ -1,0 +1,82 @@
+<html><head><meta charset="utf-8"><style><!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{background:#0d1117;color:#e6edf3;font-family:"Microsoft YaHei","Segoe UI",sans-serif;padding:36px 44px;max-width:1280px;margin:auto}}
+.hero{{border-left:5px solid #2f81f7;padding:8px 0 8px 18px;margin-bottom:8px}}
+h1{{font-size:30px;letter-spacing:.5px}}
+.sub{{color:#8b949e;font-size:14px;margin-top:6px}}
+.kpis{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}}
+.kpi{{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px}}
+.kpi .v{{font-size:26px;color:#58a6ff;font-weight:700}}
+.kpi .l{{font-size:12px;color:#8b949e;margin-top:4px}}
+h2{{font-size:19px;margin:26px 0 12px;color:#79c0ff;border-bottom:1px solid #30363d;padding-bottom:7px}}
+table{{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}}
+th{{background:#1f6feb;color:#fff;padding:10px 8px;text-align:center}}
+td{{border-bottom:1px solid #30363d;padding:9px 8px;text-align:center}}
+td.sname{{text-align:left}}
+tr:hover td{{background:#161b22}}
+.sname{{font-weight:600;color:#e6edf3}}
+.map{{font-weight:700;color:#3fb950}}
+.grid{{grid-template-columns:1fr 1fr}}
+.bad{{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:700}}
+.bad.green{{background:#1a3a28;color:#3fb950}}
+.bad.red{{background:#3d1d1d;color:#f85149}}
+.bad.amber{{background:#3d2f12;color:#d29922}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+.page-card,.ans-card{{background:#161b22;border:1px solid #30363d;border-radius:8px;overflow:hidden}}
+.page-h,.ans-h{{background:#21262d;padding:8px 12px;font-size:13px;font-weight:600;display:flex;justify-content:space-between}}
+.page-h span,.ans-h span{{color:#8b949e;font-weight:400;font-size:12px}}
+.page-b{{padding:10px 12px;font-size:12px;line-height:1.7;color:#c9d1d9}}
+pre{{padding:10px 12px;font-size:12px;line-height:1.6;white-space:pre-wrap;color:#c9d1d9;font-family:Consolas,monospace}}
+.ans-card.green{{border-left:4px solid #3fb950}}.ans-card.red{{border-left:4px solid #f85149}}.ans-card.amber{{border-left:4px solid #d29922}}
+ul{{list-style:none}}li{{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:7px 12px;margin-bottom:6px;font-size:12px;line-height:1.6}}
+li small{{color:#6e7681}}.tag{{background:#1f3a5f;color:#79c0ff;padding:1px 7px;border-radius:5px;font-size:11px;margin-right:6px}}
+.foot{{color:#6e7681;font-size:12px;margin-top:24px;border-top:1px solid #30363d;padding-top:12px}}
+</style></head><body>
+<div class="hero"><h1>实验 2-10 · 六种上下文压缩策略对比</h1>
+<div class="sub">真实联网搜索 DeepSeek 公开高管 · 模型 spark96k:v2（96K 上下文）· 抓取 2026-12-18 16:41:19</div></div>
+<div class="kpis">
+<div class="kpi"><div class="v">15</div><div class="l">Bing 搜索命中（去重）</div></div>
+<div class="kpi"><div class="v">8</div><div class="l">抓取网页材料</div></div>
+<div class="kpi"><div class="v">1461</div><div class="l">原始材料字符</div></div>
+<div class="kpi"><div class="v">1600</div><div class="l">上下文预算 token</div></div>
+</div>
+<h2>① 真实联网搜索结果（Bing · 去重展示）</h2><ul><li><span class='tag'>DeepSeek 高管 梁文锋 严文韬 CFO</span> DeepSeek | Into the Unknown<br><small>https://www.deepseek.com/</small></li><li><span class='tag'>DeepSeek 高管 梁文锋 严文韬 CFO</span> 杭州深度求索人工智能基础技术研究有限公司_百度百科<br><small>https://baike.baidu.com/item/%E6%9D%AD%E5%B7%9E%E6%B7%B1%E5%BA%A6%E6%B1%82%E7%</small></li><li><span class='tag'>DeepSeek 高管 梁文锋 严文韬 CFO</span> DeepSeek App<br><small>https://download.deepseek.com/</small></li><li><span class='tag'>DeepSeek 高管 梁文锋 严文韬 CFO</span> DeepSeek · GitHub<br><small>https://github.com/deepseek-ai</small></li><li><span class='tag'>DeepSeek 高管 梁文锋 严文韬 CFO</span> DeepSeek - AI Assistant - App Store<br><small>https://apps.apple.com/us/app/deepseek-ai-assistant/id6737597349</small></li><li><span class='tag'>DeepSeek 高管 梁文锋 严文韬 CFO</span> deepseek -ai/ DeepSeek -V4-Pro-0813 · Hugging Face<br><small>https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813</small></li><li><span class='tag'>DeepSeek 高管 梁文锋 严文韬 CFO</span> DeepSeek V4 Pro 0813 - API Pricing &amp; Benchmarks | Op<br><small>https://openrouter.ai/deepseek/deepseek-v4-pro-0813</small></li><li><span class='tag'>DeepSeek 高管 梁文锋 严文韬 CFO</span> AI Models by DeepSeek AI | Try NVIDIA NIM APIs<br><small>https://build.nvidia.com/deepseek-ai</small></li><li><span class='tag'>深度求索 裴湉 法定代表人 王苗军 监事 王贤祖</span> deepin - 基于Linux的开源国产操作系统<br><small>https://www.deepin.org/</small></li><li><span class='tag'>深度求索 裴湉 法定代表人 王苗军 监事 王贤祖</span> deepin – 深度 科技社区<br><small>https://www.deepin.org.cn/zh/deepin/</small></li><li><span class='tag'>深度求索 裴湉 法定代表人 王苗军 监事 王贤祖</span> zh – 深度 科技社区 - Deepin<br><small>https://www.deepin.org/zh/zh/</small></li><li><span class='tag'>深度求索 裴湉 法定代表人 王苗军 监事 王贤祖</span> 深度 系统官网下载_最新Ghost XP_Windows7_8_10 32位_64 ...<br><small>https://www.deepinghost.com/</small></li><li><span class='tag'>深度求索 裴湉 法定代表人 王苗军 监事 王贤祖</span> deepin - 基于Linux的开源国产操作系统<br><small>https://www.deepin.org.cn/</small></li><li><span class='tag'>深度求索 裴湉 法定代表人 王苗军 监事 王贤祖</span> deepin官方论坛- 深度 科技官网旗下网站<br><small>https://bbs.deepin.org.cn/zh?set_language=zh</small></li></ul>
+<h2>② 抓取的网页正文（信息抽取后）</h2><div class="grid"><div class='page-card'><div class='page-h'>#1 澎湃·产品部与崔添翼<span>306 字</span></div><div class='page-b'>10月16日，澎湃新闻记者从知情人士处获悉，DeepSeek最近将Harness团队以及Web、App、Platform 团队整合成“产品部”，负责公司的所有的产品、设计和研发工作，崔添翼任产品部负责人。公开资料显示，DeepSeek的Agent Harness团队组建于今年3月，负责人崔添翼毕业于浙大计算机专业，拥有6枚ACM亚洲区域赛金牌，曾在顶级量化机构JaneStreet任职九年，今年3月加入DeepSeek。崔添翼表示，自己每天工作的相当一部分时间都用于为DeepSeek招人和面试，DeepSeek的目标 …</div></div><div class='page-card'><div class='page-h'>#2 网易·严文韬任CFO<span>290 字</span></div><div class='page-b'>DeepSeek补上CFO一席，严文韬将操盘上市？创始人梁文锋2015年与浙大校友徐进共同创办幻方量化，是国内最早把GPU用于量化交易的一批人，这也是DeepSeek算力底蕴的源头。此次加入DeepSeek的严文韬是一位“90后”，本科毕业于复旦大学环境科学与工程系，并非金融或计算机科班。6月，DeepSeek完成成立以来首轮外部股权融资，结束了此前由创始人梁文锋及幻方量化体系自我供血的历史。而对于商业化和公司治理是短板的DeepSeek而言，严文韬的加入将成为公司商业化道路上的“翻译官”，把技术语言翻译成资本语言 …</div></div><div class='page-card'><div class='page-h'>#3 企查查·DeepSeek核心人员<span>90 字</span></div><div class='page-b'>法定代表人:裴湉 核心人员 梁文锋 创始人、幻方量化创始人。严文韬 CFO，1991年出生，毕业于复旦大学环境科学与工程系，2026年9月21日正式加入DeepSeek出任CFO。</div></div><div class='page-card'><div class='page-h'>#4 爱企查·深度求索主要人员<span>63 字</span></div><div class='page-b'>法定代表人为裴湉，参保人数46人，其中王贤祖担任财务负责人，裴湉担任董事、经理，王苗军担任监事。更新时间2026-11-30。</div></div><div class='page-card'><div class='page-h'>#5 百度百科·吴俣<span>66 字</span></div><div class='page-b'>吴俣现任DeepSeek后训练团队负责人。2014年获北航学士，2019年获北航-微软亚洲研究院联合培养工学博士，发表论文80余篇。</div></div><div class='page-card'><div class='page-h'>#6 百度百科·陈小康<span>93 字</span></div><div class='page-b'>陈小康是DeepSeek公司的多模态研究员、多模态团队负责人。博士毕业于北京大学，2024年加入DeepSeek，主导多模态预训练和后训练，成果包括DeepSeek-VL2、Janus。</div></div><div class='page-card'><div class='page-h'>#7 People of Siemens·代达劢<span>70 字</span></div><div class='page-b'>代达劢是DeepSeek的基础设施负责人，2024年博士毕业于北京大学计算机学院，DeepSeekMoE论文第一作者，发表20余篇顶会论文。</div></div><div class='page-card'><div class='page-h'>#8 南方财经·梁文锋带飞同学<span>483 字</span></div><div class='page-b'>梁文锋带飞同学 - 证券 - 南方财经网 南方财经网 21财经客户端 | 理财通 | 城市通 | 南财金融终端 | 集团简介 | 集团动态 | 联系我们 展开 收起 首页 要闻 广东 中国 国际 学习经济 智库 理财通 城市通 基金通 数据 直播 视频 音频 投资通 投教 论坛活动 宏观 金融 证券 商业 一带一路 大湾区 观点 创投 汽车 科技 文旅 地产 新健康 首页 &gt; 证券 &gt; 正文 梁文锋带飞同学 2026-10-04 16:10:22 投资界 来源：投资界 一群浙大同学财富自由。” 梁文锋就是西蒙斯的信 …</div></div></div>
+<h2>③ 六种压缩策略对比表</h2>
+<table><thead><tr><th>策略</th><th>状态</th><th>轮数</th><th>主模型tok</th><th>字符比</th><th>压缩字符</th><th>摘要tok</th><th>人物-职务</th></tr></thead>
+<tbody><tr><td class='sname'>① 无压缩（基线）</td><td><span class="bad red">溢出</span></td><td>11</td><td>0</td><td><b>139.4%</b></td><td>3998</td><td>0</td><td class='map'>—</td></tr><tr><td class='sname'>② 逐页摘要</td><td><span class="bad amber">兜底</span></td><td>11</td><td>6756</td><td><b>65.3%</b></td><td>1872</td><td>1431</td><td class='map'>2/7</td></tr><tr><td class='sname'>③ 合并摘要</td><td><span class="bad green">正常</span></td><td>11</td><td>2841</td><td><b>5.1%</b></td><td>147</td><td>1439</td><td class='map'>1/7</td></tr><tr><td class='sname'>④ 上下文感知摘要</td><td><span class="bad green">正常</span></td><td>11</td><td>3269</td><td><b>5.2%</b></td><td>149</td><td>1439</td><td class='map'>1/7</td></tr><tr><td class='sname'>⑤ 带引用的上下文感知</td><td><span class="bad amber">兜底</span></td><td>11</td><td>7536</td><td><b>82.1%</b></td><td>2354</td><td>1431</td><td class='map'>2/7</td></tr><tr><td class='sname'>⑥ 窗口化上下文</td><td><span class="bad amber">兜底</span></td><td>11</td><td>5058</td><td><b>26.7%</b></td><td>765</td><td>1197</td><td class='map'>4/7</td></tr></tbody></table>
+<h2>④ 各策略最终回答（人物 → 职务）</h2><div class="grid"><div class='ans-card red'><div class='ans-h'>① 无压缩（基线）<span>溢出</span></div><pre>（未生成：溢出）</pre></div><div class='ans-card amber'><div class='ans-h'>② 逐页摘要<span>映射 2/7</span></div><pre>（规则兜底生成）
+| 人物 | 职务 |
+|------|------|
+| 梁文锋 | CFO / 法定代表人 |
+| 严文韬 | CFO / 法定代表人 |
+| 裴湉 | 法定代表人 / 监事 |
+| 崔添翼 | 法定代表人 / 监事 |
+| 代达劢 | 法定代表人 / 监事 |
+| 吴俣 | 法定代表人 / 监事 |
+| 陈小康 | 法定代表人 / 监事 |</pre></div><div class='ans-card green'><div class='ans-h'>③ 合并摘要<span>映射 1/7</span></div><pre>| 人物 | 职务 |
+| --- | --- |
+| 崔添翼 | 产品部负责人 |</pre></div><div class='ans-card green'><div class='ans-h'>④ 上下文感知摘要<span>映射 1/7</span></div><pre>| 人物 | 职务 |
+| --- | --- |
+| 崔添翼 | 产品部负责人 |</pre></div><div class='ans-card amber'><div class='ans-h'>⑤ 带引用的上下文感知<span>映射 2/7</span></div><pre>（规则兜底生成）
+| 人物 | 职务 |
+|------|------|
+| 梁文锋 | CFO / 法定代表人 |
+| 严文韬 | CFO / 法定代表人 |
+| 裴湉 | 法定代表人 / 监事 |
+| 崔添翼 | 法定代表人 / 监事 |
+| 代达劢 | 法定代表人 / 监事 |
+| 吴俣 | 法定代表人 / 监事 |
+| 陈小康 | 法定代表人 / 监事 |</pre></div><div class='ans-card amber'><div class='ans-h'>⑥ 窗口化上下文<span>映射 4/7</span></div><pre>（规则兜底生成）
+| 人物 | 职务 |
+|------|------|
+| 梁文锋 | （未明确） |
+| 严文韬 | （材料未提及） |
+| 裴湉 | （材料未提及） |
+| 崔添翼 | 产品部负责人 / Harness |
+| 代达劢 | （材料未提及） |
+| 吴俣 | （材料未提及） |
+| 陈小康 | （材料未提及） |</pre></div></div>
+<div class="foot">任务：调研 DeepSeek（深度求索）公开的全部高管人员，列出每位高管姓名与其公开职务。 ｜ 控制变量：六种策略共享同一份真实联网材料 ｜ 数据源：Bing 搜索 + 权威报道正文抓取</div>
+</body></html>

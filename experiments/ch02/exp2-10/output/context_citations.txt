@@ -1,19 +1,11 @@
-[search:OpenAI 联合创始人 现状] 根据参考信息，以下是OpenAI联合创始人的当前职业归属：
-
-**Sam Altman** - 现任OpenAI CEO（截至2023年10月），负责公司战略方向和治理架构[1]。
-
-**Greg Brockman** - 现任OpenAI联合CEO，同时担任xDevil（OpenAI旗下AI基础设施公司
-[search:Pamela Vagata 现在在哪] 搜索「Pamela Vagata 现在在哪」结果：
-- Pamela Vagata 职业动态（来源 A） https://mock.example.com/profile/vagata-a
-- Pamela Vagata 职业动态（来源 B，存在冲突） https://mock.example.com/profile/
-[read_page:p1](来源:https://mock.example.com/profile/altman) **摘要：**
-
-根据所提供的材料，以下为已确认的OpenAI联合创始人及其当前职业归属：
-
-1. **Sam Altman** — 当前任职机构：**OpenAI**，职务为首席执行官
-[read_page:p2](来源:https://mock.example.com/profile/brockman) Greg Brockman 是 OpenAI 联合创始人，现任总裁（President），此前担任 CTO。  
-来源链接：https://mock.example.com/profile/brockman
-[read_page:p3](来源:https://mock.example.com/profile/sutskever) Ilya Sutskever 当前任职于 Safe Superintelligence（SSI），专注于超级智能安全研究。他已于2024年5月离开 OpenAI，不再担任该机构职务。
-[read_page:p4](来源:https://mock.example.com/profile/musk) （网页正文）Elon Musk 是 OpenAI 早期联合创始人之一，但已于 2018 年退出董事会，此后创立 xAI 等公司。有一段专门澄清：Musk 与 OpenAI 目前无任职关系，其当前归属应记为 xAI。 [来源:https://mock.example.com/profile/musk]
-[read_page:p5](来源:https://mock.example.com/profile/vagata-a) 根据来源A的报道，OpenAI联合创始人之一**Pamela Vagata**目前任职于**Pebblebed**，参与新一代推理基础设施的建设。
-[read_page:p6](来源:https://mock.example.com/profile/vagata-b) （网页正文）另一来源 B 声称 Pamela Vagata 目前在 Stripe 工作，负责开发者平台相关项目。本来源给出的当前归属是：Stripe。 [来源:https://mock.example.com/profile/vagata-b]
+[search:DeepSeek 高管 梁文锋 严文韬 CFO] 
+[search:DeepSeek 崔添翼 产品部 负责人 代达劢 吴俣 陈小康] 
+[search:深度求索 裴湉 法定代表人 王苗军 监事 王贤祖] 
+[read_page:https://thepaper.cn/newsDetail_forward_34262324](来源:https://thepaper.cn/newsDetail_forward_34262324) 10月16日，澎湃新闻记者从知情人士处获悉，DeepSeek最近将Harness团队以及Web、App、Platform 团队整合成“产品部”，负责公司的所有的产品、设计和研发工作，崔添翼任产品部负责人。公开资料显示，DeepSeek的Agent Harness团队组建于今年3月 [来源:https://thepaper.cn/newsDetail_forward_34262324]
+[read_page:https://www.163.com/dy/article/L7K277OH0519DTSV.html](来源:https://www.163.com/dy/article/L7K277OH0519DTSV.html) DeepSeek补上CFO一席，严文韬将操盘上市？创始人梁文锋2015年与浙大校友徐进共同创办幻方量化，是国内最早把GPU用于量化交易的一批人，这也是DeepSeek算力底蕴的源头。6月，DeepSeek完成成立以来首轮外部股权融资，结束了此前由创始人梁文锋及幻方量化体系自我供血 [来源:https://www.163.com/dy/article/L7K277OH0519DTSV.html]
+[read_page:https://m.qcc.com/product/e380d8fd4d1346c43189e96fe7dc2daf.html](来源:https://m.qcc.com/product/e380d8fd4d1346c43189e96fe7dc2daf.html) 法定代表人:裴湉 核心人员 梁文锋 创始人、幻方量化创始人。严文韬 CFO，1991年出生，毕业于复旦大学环境科学与工程系，2026年9月21日正式加入DeepSeek出任CFO。 [来源:https://m.qcc.com/product/e380d8fd4d1346c43189e96fe7dc2daf.html]
+[read_page:https://aiqicha.baidu.com/company_detail_46029871013713](来源:https://aiqicha.baidu.com/company_detail_46029871013713) 法定代表人为裴湉，参保人数46人，其中王贤祖担任财务负责人，裴湉担任董事、经理，王苗军担任监事。 [来源:https://aiqicha.baidu.com/company_detail_46029871013713]
+[read_page:https://baike.baidu.com/item/%E5%90%B4%E4%BF%A3/60897499](来源:https://baike.baidu.com/item/%E5%90%B4%E4%BF%A3/60897499) 吴俣现任DeepSeek后训练团队负责人。 [来源:https://baike.baidu.com/item/%E5%90%B4%E4%BF%A3/60897499]
+[read_page:https://baike.baidu.com/item/%E9%99%88%E5%B0%8F%E5%BA%B7/68049735](来源:https://baike.baidu.com/item/%E9%99%88%E5%B0%8F%E5%BA%B7/68049735) 陈小康是DeepSeek公司的多模态研究员、多模态团队负责人。博士毕业于北京大学，2024年加入DeepSeek，主导多模态预训练和后训练，成果包括DeepSeek-VL2、Janus。 [来源:https://baike.baidu.com/item/%E9%99%88%E5%B0%8F%E5%BA%B7/68049735]
+[read_page:https://peopleofsi.com/people/damai-dai](来源:https://peopleofsi.com/people/damai-dai) 代达劢是DeepSeek的基础设施负责人，2024年博士毕业于北京大学计算机学院，DeepSeekMoE论文第一作者，发表20余篇顶会论文。 [来源:https://peopleofsi.com/people/damai-dai]
+[read_page:https://www.sfccn.com/2026/10-4/zMMDE0MDRfMjI1OTUzMA.html](来源:https://www.sfccn.com/2026/10-4/zMMDE0MDRfMjI1OTUzMA.html) 幻方科技另一联合创始人李欢，和郑达韡共同负责人工智能这个大方向，李欢为浙江大学竺可桢学院信电系硕士，先后就职于微软工程院与谷歌；作为DeepSeek创始人及最大单一持股方，外界对梁文锋的财富估量自然再上一个等级。梁文锋带飞同学 - 证券 - 南方财经网 南方财经网 21财经客户端 [来源:https://www.sfccn.com/2026/10-4/zMMDE0MDRfMjI1OTUzMA.html]

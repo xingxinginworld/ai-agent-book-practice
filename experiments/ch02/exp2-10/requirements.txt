@@ -1,2 +1,4 @@
 openai<2
 python-dotenv>=1.0
+requests>=2.28
+beautifulsoup4>=4.12

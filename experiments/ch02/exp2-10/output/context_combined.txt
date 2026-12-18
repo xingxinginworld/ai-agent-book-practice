@@ -1,1 +1,1 @@
-[合并摘要] OpenAI联合创始人Sam Altman目前担任CEO，Greg Brockman任总裁。Ilya Sutskever已于2024年5月离开，创办了Safe Superintelligence（SSI）。
+[合并摘要] 10月16日，澎湃新闻记者从知情人士处获悉，DeepSeek最近将Harness团队以及Web、App、Platform 团队整合成“产品部”，负责公司的所有的产品、设计和研发工作，崔添翼任产品部负责人。公开资料显示，DeepSeek的Agent Harness团队组建于今年3月

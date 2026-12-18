@@ -8,7 +8,7 @@
        ——本实验把预算故意收紧到 1200 token，模拟原书 128K 的“收紧做法”，
        让小数据也能观察到溢出行为。
     4. 让主模型基于压缩上下文生成“人物 → 当前归属”汇总表（最终回答）。
-    5. 用 mock_web.score_answer() 核验最终回答保留了多少正确的人物-归属映射。
+    5. 用 web_search.score_answer() 核验最终回答保留了多少正确的人物-归属映射。
     6. 汇总指标：字符压缩率 / 主模型 token / 轮数 / 溢出次数 / 映射保留度。
 
 口径说明（对应正文强调的“区分三个量”）：
@@ -23,49 +23,58 @@ import os
 from dataclasses import dataclass, field, asdict
 
 import llm_client
-import mock_web
+import web_search  # 真实联网搜索数据源（替代旧 mock_web）
 import compression
 
-# 故意收紧的模拟上下文预算（token）：原书 128K 是相对 K3 真实 ~1M 的收紧，
-# 这里相对 miniCPM 32K 同样收紧，便于在 1500 字符的小数据上观察溢出。
-CONTEXT_BUDGET = 1200
+# 上下文预算（token）：本实验用 96K 上下文的 spark96k（num_ctx=98304）。
+# 为观察“压缩 vs 不压缩”的差异，这里把预算收紧到 1600 token——
+# 远小于模型真实窗口，让“不压缩的原始材料（约 2660 token）”溢出、
+# 而各压缩策略（逐页 79% / 合并 5% / 窗口 27%）能塞进预算，
+# 从而复现原书的“窗口溢出”对照现象。
+CONTEXT_BUDGET = 1600
 
-TASK = "调研 OpenAI 联合创始人的当前职业归属，列出每位创始人姓名与其当前任职机构。"
+TASK = "调研 DeepSeek（深度求索）公开的全部高管人员，列出每位高管姓名与其公开职务。"
 
 _ANSWER_SYS = (
-    "你根据提供的研究材料，回答调研任务：列出 OpenAI 联合创始人的当前职业归属。"
-    "只输出一个简洁的 Markdown 表格，两列：人物 | 当前归属。"
-    "严格依据材料中的“当前/目前/现任/归属”事实，不要把过去的经历写成现职。"
-    "若同一人在材料中互相矛盾，在归属列同时写出两种说法并标注来源。"
+    "你根据提供的研究材料，回答调研任务：列出 DeepSeek（深度求索）公开的高管人员及其职务。"
+    "只输出一个简洁的 Markdown 表格，两列：人物 | 职务。"
+    "严格依据材料中的“创始人/CEO/CFO/负责人/法定代表人/监事”等职务事实，"
+    "不要把历史经历或过去任职写成现职。"
+    "若同一人在材料中信息不一致，在职务列用“/”同时写出并标注来源。"
     "不要多余解释。"
 )
 
 
-# 人物 → 归属公司候选词（用于规则兜底与映射核验）
-_COMPANIES = ["OpenAI", "SSI", "Safe Superintelligence", "xAI", "Pebblebed", "Stripe"]
+# 职务候选词（用于规则兜底：从人名后窗口抽取职务）
+_ROLES = ["创始人", "首席执行官", "CEO", "首席财务官", "CFO", "法定代表人",
+          "监事", "财务负责人", "产品部负责人", "后训练负责人", "多模态负责人",
+          "基础设施负责人", "负责人", "董事", "经理", "Harness"]
 
 
 def _rule_answer(ctx: str) -> str:
     """
-    确定性兜底回答：从压缩上下文里按人名就近抽取归属，生成表格。
-    用于小模型连续空返回时保证仍能核验“人物-归属”映射。
+    确定性兜底回答：从压缩上下文里按人名就近抽取职务，生成表格。
+    用于小模型连续空返回时保证仍能核验“人物-职务”映射。
     """
-    lines = ["| 人物 | 当前归属 |", "|------|----------|"]
-    for person in mock_web.GROUND_TRUTH:
+    lines = ["| 人物 | 职务 |", "|------|------|"]
+    for person in web_search.GROUND_TRUTH:
         idx = ctx.find(person)
         if idx < 0:
             lines.append(f"| {person} | （材料未提及） |")
             continue
-        window = ctx[idx:idx + 260]  # 人名后的一小段窗口内找公司
-        hits = [c for c in _COMPANIES if c.lower() in window.lower()]
-        # 去重保序
+        window = ctx[idx:idx + 200]  # 人名后的一小段窗口内找职务
+        hits = [r for r in _ROLES if r.lower() in window.lower()]
+        # 去重保序：仅当某短词被窗口内出现的更长词包含时才丢弃泛化的“负责人/经理/董事”
+        generic = {"负责人", "经理", "董事"}
         seen, uniq = set(), []
         for h in hits:
+            if h in generic and any(h != u and h in u for u in hits):
+                continue
             if h not in seen:
                 seen.add(h)
                 uniq.append(h)
-        aff = " / ".join(uniq[:2]) if uniq else "（未明确）"
-        lines.append(f"| {person} | {aff} |")
+        role = " / ".join(uniq[:2]) if uniq else "（未明确）"
+        lines.append(f"| {person} | {role} |")
     return "（规则兜底生成）\n" + "\n".join(lines)
 
 
@@ -94,7 +103,7 @@ class RunResult:
 def run(strategy: str, task: str = TASK, steps=None,
         budget: int = CONTEXT_BUDGET, verbose: bool = False) -> RunResult:
     """用一种策略跑完整研究，返回结果。"""
-    steps = steps or mock_web.build_trace()
+    steps = steps or web_search.build_trace()
     r = RunResult(strategy=strategy, iterations=len(steps))
 
     # ① 压缩（摘要环节内部含自检+重试+兜底）
@@ -131,8 +140,8 @@ def run(strategy: str, task: str = TASK, steps=None,
         ans = llm_client.call(prompt, system=_ANSWER_SYS, max_tokens=1000, retries=1)
         r.answer_attempts += 1
         r.main_tokens += ans["total_tokens"]
-        sc = mock_web.score_answer(ans["text"])
-        if ans["text"] and "|" in ans["text"] and sc["found"] >= len(mock_web.GROUND_TRUTH) / 2:
+        sc = web_search.score_answer(ans["text"])
+        if ans["text"] and "|" in ans["text"] and sc["found"] >= len(web_search.GROUND_TRUTH) / 2:
             break
     # 若模型连续失败，用确定性规则从上下文抽表格兜底（保证每臂可核验）
     if not ans["text"]:
@@ -142,13 +151,13 @@ def run(strategy: str, task: str = TASK, steps=None,
     r.success = True  # 兜底后视为产出成功（answer_failed 单独标记来源）
 
     # ④ 核验人物-归属映射
-    r.mapping = mock_web.score_answer(ans["text"])
+    r.mapping = web_search.score_answer(ans["text"])
 
     if verbose:
         flag = f"，重试{r.answer_attempts}次" if r.answer_attempts > 1 else ""
         print(f"  [{strategy}] 字符比 {r.ratio:.1%} | 主模型 {r.main_tokens} tok "
               f"| 摘要 {r.summary_tokens} tok({r.summary_fallbacks} 兜底) "
-              f"| 映射 {r.mapping['correct']}/{len(mock_web.GROUND_TRUTH)}{flag}")
+              f"| 映射 {r.mapping['correct']}/{len(web_search.GROUND_TRUTH)}{flag}")
     return r
 
 

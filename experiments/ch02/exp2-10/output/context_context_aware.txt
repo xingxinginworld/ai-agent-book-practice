@@ -1,4 +1,1 @@
-[任务聚焦摘要] 搜索「OpenAI 联合创始人 现状」结果：
-- Sam Altman 人物档案 https://mock.example.com/profile/altman
-- Greg Brockman 近况 https://mock.example.com/profile/brockman
-- Ilya Sutskever 离
+[任务聚焦摘要] 10月16日，澎湃新闻记者从知情人士处获悉，DeepSeek最近将Harness团队以及Web、App、Platform 团队整合成“产品部”，负责公司的所有的产品、设计和研发工作，崔添翼任产品部负责人。公开资料显示，DeepSeek的Agent Harness团队组建于今年3月
